@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>局域网断点续传上传</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial; padding: 20px; max-width:900px; margin:auto; }
+    .file-list { margin-top: 16px; }
+    progress { width: 100%; }
+    .file-item { margin-bottom: 12px; border:1px solid #eee; padding:8px; border-radius:6px; }
+    input[type=file] { display:block; margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <h1>局域网 - 断点续传文件上传</h1>
+  <input id="file" type="file" />
+  <label>分片大小: <input id="chunkSize" type="number" value="1048576" /> bytes (默认 1MB)</label>
+  <button id="uploadBtn">开始上传（支持断点续传）</button>
+  <div id="status"></div>
+  <progress id="prog" value="0" max="100" style="display:none"></progress>
+
+  <h2>已完成文件</h2>
+  <ul id="files" class="file-list"></ul>
+
+  <script src="upload.js"></script>
+</body>
+</html>
